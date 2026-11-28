@@ -26,3 +26,33 @@ df[numeric_cols] = df[numeric_cols].fillna(df[numeric_cols].mean())
 df = df.dropna(subset=['order_id', 'order_date']) # Rows missing identifiers get dropped
 
 print("Shape after:", df.shape) # Shape after
+
+#---Exercise 4---
+
+df["order_date"] = pd.to_datetime(df["order_date"], errors="coerce")
+nat_count = df["order_date"].isna().sum()
+print(f"Dates that became NaT: {nat_count}")
+
+df["unit_price"] = (
+    df["unit_price"]
+    .astype(str)
+    .str.replace(r"\$|,", "", regex=True)
+    .astype(float)
+)
+
+df["quantity_sold"] = df["quantity_sold"].astype(int)
+
+df["revenue"] = (df["unit_price"] * df["quantity_sold"]).round(2)
+
+print(df.dtypes)
+
+#---Exercise 5---
+dup_count = df.duplicated().sum()
+print(f"Duplicate rows found: {dup_count}")
+
+if dup_count > 0:
+    print(f"Shape before dedup: {df.shape}")
+    df = df.drop_duplicates()
+    print(f"Shape after dedup:  {df.shape}")
+
+#---Exercise 6---
