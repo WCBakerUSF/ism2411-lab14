@@ -1,3 +1,13 @@
+# Self-Assesment Questions
+# 1. As a whole, fill feels like the most ambiguous as lets say filling with the mean
+# doesn't define any cutoff point
+# 2. They would probably not be able to understand the commments or decisions well
+# The reset_index can be changed so that it has a more clean row order, and set index=False so that no phantom column is created
+# 3. Many of the unit_price values are negative, which confused me as that would imply that the order was paid to the customer, and not the business.
+# It confuseed me, but I rationalized that it was actually a refund, more than likely for a late order. 
+
+
+
 import pandas as pd
 
 df = pd.read_csv('messy_sales.csv')
