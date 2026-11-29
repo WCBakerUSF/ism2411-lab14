@@ -56,3 +56,39 @@ if dup_count > 0:
     print(f"Shape after dedup:  {df.shape}")
 
 #---Exercise 6---
+print(df.describe())
+
+# 1. quantity_sold max = 9999
+#    Business explanation: This is almost certainly a placeholder value
+#    someone typed into the form when they didn't know the quantity (or
+#    used it as a "to be determined" sentinel). No real customer orders
+#    9,999 units in a single transaction. Treat as data entry error.
+#
+# 2. unit_price min is negative 
+#    Business explanation: These are RETURNS. A customer sent back a
+#    defective item; the refund flows back to them. This is real money
+#    leaving the business and must be kept for accurate P&L reporting.
+#
+# 3. unit_price mean is far above the median (e.g. mean ≈ 320, median ≈ 45)
+#    Business explanation: A small number of high-ticket items (e.g.
+#    laptops, appliances) pull the mean up. The distribution is
+#    right-skewed, which is normal for retail but worth noting before
+#    any model assumes symmetry.
+
+df = df[df["quantity_sold"] != 9999].reset_index(drop=True)
+
+print(f"Shape after dropping 9999-quantity rows: {df.shape}")
+
+#---Exercise 7---
+df.to_csv("data/clean_sales.csv", index=False)
+
+df_check = pd.read_csv("data/clean_sales.csv")
+print("Without parse_dates:")
+print(df_check.info())
+
+df_check = pd.read_csv("data/clean_sales.csv", parse_dates=["order_date"])
+print("\nWith parse_dates=['order_date']:")
+print(df_check.info())
+
+# Use this exact line to load 
+#   df = pd.read_csv("data/clean_sales.csv", parse_dates=["order_date"])
